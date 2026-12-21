@@ -1,0 +1,136 @@
+<!DOCTYPE>
+<html>
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <link rel="manifest" href="manifest.json">
+  <meta name="theme-color" content="#28a745">
+  <title>Мой Ритм Жизни</title>
+<style>
+body {
+background-color:#f0f4f8;
+font-family:Arial,sans-serif;
+margin:0;
+padding:20px;
+}
+.app {
+max-width:400px;
+margin:0 auto;
+}
+.task {
+background-color:white;
+padding:15px;
+border-radius:10px;
+margin-bottom:10px;
+display:flex;
+align-items:center;
+box-shadow:0 2px 5px rgba(0,0,0,0.1);
+flex-wrap: wrap;
+}
+.task label {
+margin-left:10px;
+font-size:18px;
+}
+.notify-btn {
+  display:block;
+  width:100%;
+  padding:15px;
+  background-color:#28a745;
+  color:white;
+  border:none;
+  border-radius:10px;
+  font-size:16 px;
+  margin-top:20px;
+  cursor:pointer;
+}
+.task-time {
+  width: 100%;
+  margin-top: 8px;
+  padding: 8px;
+  border: 1px solid #ccc;
+  border-radius: 5px;
+  font-size: 16px;
+  box-sizing: border-box;
+}
+</style>
+</head>
+<body>
+  <div class="app">
+   <h1>Мой Ритм</h1>
+<div class="task">
+  <input type="checkbox">
+  <label>Вайбкодинг (минимум один час)</label>
+   <input type="time" class="task-time">
+  <input type="time" class="task-time">
+</div>
+<div class="task">
+  <input type="checkbox">
+  <label>Подъём (в одно и то время)</label>
+   <input type="time" class="task-time">
+   <input type="time" class="task-time">
+</div>
+<div class="task">
+  <input type="checkbox">
+  <label>Питание (по расписанию)</label>
+  <input type="time" class="task-time">
+  <input type="time" class="task-time">
+  <input type="time" class="task-time">
+  <input type="time" class="task-time">
+  <input type="time" class="task-time">
+</div>
+<div class="task">
+  <input type="checkbox">
+  <label>Прогулка (минимум 1 час)</label>
+   <input type="time" class="task-time">
+   <input type="time" class="task-time">
+</div>
+<div class="task">
+  <input type="checkbox">
+  <label>Игры (ПК и Мобильные)(определённое количество часов-5)</label>
+  <input type="time" class="task-time">
+  <input type="time" class="task-time">
+  <input type="time" class="task-time">
+  <input type="time" class="task-time">
+  <input type="time" class="task-time">
+  <input type="time" class="task-time">
+</div>
+<div class="task">
+  <input type="checkbox">
+  <label>Сон(в одно и тоже время)</label>
+   <input type="time" class="task-time">
+  <input type="time" class="task-time">
+</div>
+</div>
+<button id="notify-btn"
+class="notify-btn" onclick="alert('Я новая версия!')">Включить уведомления</button>
+<script>
+  const checkboxes = document.querySelectorAll("input[type=checkbox]");
+  
+  checkboxes.forEach(function(checkbox, index) {
+    if (localStorage.getItem("task-" + index) === "true") {
+      checkbox.checked = true;
+    }
+    checkbox.addEventListener("change", function() {
+      localStorage.setItem("task-" + index, checkbox.checked);
+    });
+  });
+</script>
+<script>
+  if ("serviceWorker" in navigator) {
+    navigator.serviceWorker.register("service-worker.js");
+  }
+</script>
+<script>
+  const times = document.querySelectorAll(".task-time");
+
+  times.forEach(function(timeInput, index) {
+    const saved = localStorage.getItem("time-" + index);
+    if (saved) timeInput.value = saved;
+
+    timeInput.addEventListener("change", function() {
+      localStorage.setItem("time-" + index, timeInput.value);
+    });
+  });
+</script>
+</body>
+</html>
